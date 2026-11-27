@@ -33,11 +33,11 @@ sources:
 | gstreamer-audio-1.0 | 5 |
 | gstreamer-pbutils-1.0 | 19 |
 
-Every call runs on the PHP thread: pull-mode appsink and `gst_bus_timed_pop_filtered`. No signal, pad probe or callback is bound.
+Every call runs on the PHP thread: pull-mode appsink and `gst_bus_timed_pop_filtered`. No signal, pad probe or callback is bound. Another event loop joins a bus by its file descriptor: `gst_bus_get_pollfd` fills a `GPollFD`, readable while messages wait.
 
 # Classes
 
-`GstObject` → `GstElement` → `GstBin` → `GstPipeline`; `GstAppSink` and `GstBus` under it. `GstDiscoverer`, `GstDiscovererInfo` and `GstDiscovererStreamInfo` (→ `GstDiscovererVideoInfo`, `GstDiscovererAudioInfo`) are top classes. The mini objects `GstMessage`, `GstCaps`, `GstStructure`, `GstSample`, `GstBuffer`, and `GstVideoInfo` / `GstAudioInfo`, are handles. `GstMapInfo` is made with `new`. A returned GObject gets the most derived bound class its GType is.
+`GstObject` → `GstElement` → `GstBin` → `GstPipeline`; `GstAppSink` and `GstBus` under it. `GstDiscoverer`, `GstDiscovererInfo` and `GstDiscovererStreamInfo` (→ `GstDiscovererVideoInfo`, `GstDiscovererAudioInfo`) are top classes. The mini objects `GstMessage`, `GstCaps`, `GstStructure`, `GstSample`, `GstBuffer`, and `GstVideoInfo` / `GstAudioInfo`, are handles. `GstMapInfo` and `GPollFD` are made with `new`. A returned GObject gets the most derived bound class its GType is.
 
 There is no `GObject` and no `GError` class: ext-gtk owns those PHP names, and a second registration fails silently (seen 2026-11-11: under `zhp` it corrupted `GstObject`'s parent and crashed). Where C takes `GObject *` or `gpointer`, the parameter is `GstObject|GstDiscoverer|GstDiscovererInfo|GstDiscovererStreamInfo` (`typemap`), checked by `gstreamer_gobject_arg`.
 

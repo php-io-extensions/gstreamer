@@ -288,6 +288,23 @@ final class GstMapInfo
 }
 
 /**
+ * Filled by gst_bus_get_pollfd(): the bus's file descriptor and the GIOCondition bits to poll
+ * it for.
+ *
+ * @not-serializable
+ */
+final class GPollFD
+{
+    public int $fd = 0;
+
+    public int $events = 0;
+
+    public int $revents = 0;
+
+    public function __construct() {}
+}
+
+/**
  * Handles are made by the bound functions. Dropping the PHP object does not unref the native
  * object. fromPointer() trusts any address other than 0. The top class: no GObject class, as
  * ext-gtk owns that PHP class name.
@@ -447,6 +464,8 @@ function gst_util_set_object_arg(GstObject|GstDiscoverer|GstDiscovererInfo|GstDi
 
 function gst_bus_timed_pop_filtered(GstBus $bus, int $timeout, int $types): ?GstMessage {}
 
+function gst_bus_get_pollfd(GstBus $bus, GPollFD $fd): void {}
+
 function gst_message_unref(GstMessage $msg): void {}
 
 function gst_message_type_get_name(int $type): string {}
@@ -458,6 +477,8 @@ function gst_message_parse_error(GstMessage $message, ?string &$debug): void {}
 function gst_message_parse_warning(GstMessage $message, ?string &$debug): void {}
 
 function gst_message_parse_state_changed(GstMessage $message, ?int &$oldstate, ?int &$newstate, ?int &$pending): void {}
+
+function gst_message_parse_buffering(GstMessage $message, ?int &$percent): void {}
 
 function gst_caps_from_string(string $string): ?GstCaps {}
 

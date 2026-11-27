@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: c6afa1b1ef97e7600a212e4bacffa00699e45b80 */
+ * Stub hash: 086c86ce66524dd7e90e8cbf9aeb7e9781c926e5 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gst_init_check, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_TYPE_INFO(1, argv, IS_ARRAY, 1)
@@ -123,6 +123,11 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_gst_bus_timed_pop_filtered, 0, 3,
 	ZEND_ARG_TYPE_INFO(0, types, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gst_bus_get_pollfd, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, bus, GstBus, 0)
+	ZEND_ARG_OBJ_INFO(0, fd, GPollFD, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gst_message_unref, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, msg, GstMessage, 0)
 ZEND_END_ARG_INFO()
@@ -143,6 +148,11 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gst_message_parse_state_changed,
 	ZEND_ARG_TYPE_INFO(1, oldstate, IS_LONG, 1)
 	ZEND_ARG_TYPE_INFO(1, newstate, IS_LONG, 1)
 	ZEND_ARG_TYPE_INFO(1, pending, IS_LONG, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gst_message_parse_buffering, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, message, GstMessage, 0)
+	ZEND_ARG_TYPE_INFO(1, percent, IS_LONG, 1)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_gst_caps_from_string, 0, 1, GstCaps, 1)
@@ -226,6 +236,8 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_GstMapInfo___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_GPollFD___construct arginfo_class_GstMapInfo___construct
+
 #define arginfo_class_GstObject___construct arginfo_class_GstMapInfo___construct
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GstObject_pointer, 0, 0, IS_LONG, 0)
@@ -305,11 +317,13 @@ ZEND_FUNCTION(gst_object_unref);
 ZEND_FUNCTION(gst_object_get_name);
 ZEND_FUNCTION(gst_util_set_object_arg);
 ZEND_FUNCTION(gst_bus_timed_pop_filtered);
+ZEND_FUNCTION(gst_bus_get_pollfd);
 ZEND_FUNCTION(gst_message_unref);
 ZEND_FUNCTION(gst_message_type_get_name);
 ZEND_FUNCTION(gst_message_parse_error);
 ZEND_FUNCTION(gst_message_parse_warning);
 ZEND_FUNCTION(gst_message_parse_state_changed);
+ZEND_FUNCTION(gst_message_parse_buffering);
 ZEND_FUNCTION(gst_caps_from_string);
 ZEND_FUNCTION(gst_caps_to_string);
 ZEND_FUNCTION(gst_caps_unref);
@@ -328,6 +342,7 @@ ZEND_FUNCTION(gst_buffer_map);
 ZEND_FUNCTION(gst_buffer_unmap);
 ZEND_FUNCTION(gst_format_get_name);
 ZEND_METHOD(GstMapInfo, __construct);
+ZEND_METHOD(GPollFD, __construct);
 ZEND_METHOD(GstObject, __construct);
 ZEND_METHOD(GstObject, pointer);
 ZEND_METHOD(GstObject, fromPointer);
@@ -380,11 +395,13 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(gst_object_get_name, arginfo_gst_object_get_name)
 	ZEND_FE(gst_util_set_object_arg, arginfo_gst_util_set_object_arg)
 	ZEND_FE(gst_bus_timed_pop_filtered, arginfo_gst_bus_timed_pop_filtered)
+	ZEND_FE(gst_bus_get_pollfd, arginfo_gst_bus_get_pollfd)
 	ZEND_FE(gst_message_unref, arginfo_gst_message_unref)
 	ZEND_FE(gst_message_type_get_name, arginfo_gst_message_type_get_name)
 	ZEND_FE(gst_message_parse_error, arginfo_gst_message_parse_error)
 	ZEND_FE(gst_message_parse_warning, arginfo_gst_message_parse_warning)
 	ZEND_FE(gst_message_parse_state_changed, arginfo_gst_message_parse_state_changed)
+	ZEND_FE(gst_message_parse_buffering, arginfo_gst_message_parse_buffering)
 	ZEND_FE(gst_caps_from_string, arginfo_gst_caps_from_string)
 	ZEND_FE(gst_caps_to_string, arginfo_gst_caps_to_string)
 	ZEND_FE(gst_caps_unref, arginfo_gst_caps_unref)
@@ -407,6 +424,11 @@ static const zend_function_entry ext_functions[] = {
 
 static const zend_function_entry class_GstMapInfo_methods[] = {
 	ZEND_ME(GstMapInfo, __construct, arginfo_class_GstMapInfo___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_GPollFD_methods[] = {
+	ZEND_ME(GPollFD, __construct, arginfo_class_GPollFD___construct, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -592,6 +614,34 @@ static zend_class_entry *register_class_GstMapInfo(void)
 	zend_string *property_maxsize_name = zend_string_init("maxsize", sizeof("maxsize") - 1, 1);
 	zend_declare_typed_property(class_entry, property_maxsize_name, &property_maxsize_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
 	zend_string_release(property_maxsize_name);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_GPollFD(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "GPollFD", class_GPollFD_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	zval property_fd_default_value;
+	ZVAL_LONG(&property_fd_default_value, 0);
+	zend_string *property_fd_name = zend_string_init("fd", sizeof("fd") - 1, 1);
+	zend_declare_typed_property(class_entry, property_fd_name, &property_fd_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property_fd_name);
+
+	zval property_events_default_value;
+	ZVAL_LONG(&property_events_default_value, 0);
+	zend_string *property_events_name = zend_string_init("events", sizeof("events") - 1, 1);
+	zend_declare_typed_property(class_entry, property_events_name, &property_events_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property_events_name);
+
+	zval property_revents_default_value;
+	ZVAL_LONG(&property_revents_default_value, 0);
+	zend_string *property_revents_name = zend_string_init("revents", sizeof("revents") - 1, 1);
+	zend_declare_typed_property(class_entry, property_revents_name, &property_revents_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property_revents_name);
 
 	return class_entry;
 }

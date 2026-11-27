@@ -1,7 +1,7 @@
 # gstreamer
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/gstreamer/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/gstreamer/actions/workflows/ci.yml)
-[![GStreamer API](https://img.shields.io/badge/GStreamer_API-3.0%25_%2881%2F2702%29-blue?style=flat-square)](SUPPORT.md)
+[![GStreamer API](https://img.shields.io/badge/GStreamer_API-3.1%25_%2883%2F2702%29-blue?style=flat-square)](SUPPORT.md)
 
 1:1 PHP bindings of GStreamer: gstreamer, gstreamer-app, gstreamer-video, gstreamer-audio and gstreamer-pbutils. Version 0.11.0. Linux and macOS.
 

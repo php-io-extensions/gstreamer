@@ -19,6 +19,63 @@ it('reports EOS on the bus, from the pipeline', function (): void {
     gst_object_unref($pipeline);
 });
 
+it('gives the bus fd, readable while messages wait and not once they are popped', function (): void {
+    $pipeline = gst_parse_launch('fakesrc num-buffers=1 ! fakesink');
+    $bus = gst_element_get_bus($pipeline);
+    $poll = new GPollFD();
+    gst_bus_get_pollfd($bus, $poll);
+    $stream = fopen("php://fd/{$poll->fd}", 'r');
+    $readable = function () use ($stream): bool {
+        $read = [$stream];
+        $none = null;
+
+        return stream_select($read, $none, $none, 0) === 1;
+    };
+
+    $before = $readable();
+    runToEnd($pipeline);
+    gst_element_set_state($pipeline, GST_STATE_PAUSED);
+    $waiting = $readable();
+    while (($message = gst_bus_timed_pop_filtered($bus, 0, GST_MESSAGE_ANY)) !== null) {
+        gst_message_unref($message);
+    }
+
+    expect($poll->fd)->toBeGreaterThan(0)
+        ->and($poll->events & 1)->toBe(1)
+        ->and($before)->toBeFalse()
+        ->and($waiting)->toBeTrue()
+        ->and($readable())->toBeFalse();
+
+    fclose($stream);
+    gst_element_set_state($pipeline, GST_STATE_NULL);
+    gst_object_unref($bus);
+    gst_object_unref($pipeline);
+});
+
+it('parses a buffering percentage from the bus', function (): void {
+    $pipeline = gst_parse_launch('fakesrc num-buffers=64 sizetype=2 sizemax=4096 ! queue2 use-buffering=true ! fakesink');
+    $bus = gst_element_get_bus($pipeline);
+    gst_element_set_state($pipeline, GST_STATE_PLAYING);
+    $percents = [];
+    while (($message = gst_bus_timed_pop_filtered($bus, 5 * GST_SECOND, GST_MESSAGE_BUFFERING | GST_MESSAGE_EOS)) !== null) {
+        if ($message->type() === GST_MESSAGE_EOS) {
+            gst_message_unref($message);
+            break;
+        }
+        gst_message_parse_buffering($message, $percent);
+        $percents[] = $percent;
+        gst_message_unref($message);
+    }
+
+    expect($percents)->not->toBeEmpty()
+        ->and(min($percents))->toBeGreaterThanOrEqual(0)
+        ->and(max($percents))->toBe(100);
+
+    gst_element_set_state($pipeline, GST_STATE_NULL);
+    gst_object_unref($bus);
+    gst_object_unref($pipeline);
+});
+
 it('parses a state change from the bus', function (): void {
     $pipeline = gst_parse_launch('fakesrc num-buffers=1 ! fakesink');
     gst_element_set_state($pipeline, GST_STATE_READY);

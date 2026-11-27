@@ -15,6 +15,7 @@
 
 zend_class_entry *gstreamer_ce_GstError;
 zend_class_entry *gstreamer_ce_GstMapInfo;
+zend_class_entry *gstreamer_ce_GPollFD;
 zend_class_entry *gstreamer_ce_GstObject;
 zend_class_entry *gstreamer_ce_GstElement;
 zend_class_entry *gstreamer_ce_GstBin;
@@ -34,6 +35,11 @@ GSTREAMER_HANDLE_METHODS(GstSample)
 GSTREAMER_HANDLE_METHODS(GstBuffer)
 
 ZEND_METHOD(GstMapInfo, __construct)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+}
+
+ZEND_METHOD(GPollFD, __construct)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 }
@@ -455,6 +461,22 @@ PHP_FUNCTION(gst_bus_timed_pop_filtered)
 	gstreamer_take(return_value);
 }
 
+PHP_FUNCTION(gst_bus_get_pollfd)
+{
+	zend_object *bus, *fd;
+	GPollFD poll = { 0 };
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(bus, gstreamer_ce_GstBus)
+		Z_PARAM_OBJ_OF_CLASS(fd, gstreamer_ce_GPollFD)
+	ZEND_PARSE_PARAMETERS_END();
+
+	gst_bus_get_pollfd(P(bus), &poll);
+	zend_update_property_long(gstreamer_ce_GPollFD, fd, ZEND_STRL("fd"), poll.fd);
+	zend_update_property_long(gstreamer_ce_GPollFD, fd, ZEND_STRL("events"), poll.events);
+	zend_update_property_long(gstreamer_ce_GPollFD, fd, ZEND_STRL("revents"), poll.revents);
+}
+
 PHP_FUNCTION(gst_message_unref)
 {
 	zend_object *msg;
@@ -529,6 +551,21 @@ PHP_FUNCTION(gst_message_parse_state_changed)
 	ZEND_TRY_ASSIGN_REF_LONG(oldstate, o);
 	ZEND_TRY_ASSIGN_REF_LONG(newstate, n);
 	ZEND_TRY_ASSIGN_REF_LONG(pending, p);
+}
+
+PHP_FUNCTION(gst_message_parse_buffering)
+{
+	zend_object *message;
+	zval *percent;
+	gint value = 0;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(message, gstreamer_ce_GstMessage)
+		Z_PARAM_ZVAL(percent)
+	ZEND_PARSE_PARAMETERS_END();
+
+	gst_message_parse_buffering(P(message), &value);
+	ZEND_TRY_ASSIGN_REF_LONG(percent, value);
 }
 
 PHP_FUNCTION(gst_caps_from_string)
@@ -779,6 +816,7 @@ void gstreamer_register_gst(int module_number)
 	gstreamer_ce_GstError = register_class_GstError(spl_ce_RuntimeException);
 	gstreamer_ce_GstMapInfo = register_class_GstMapInfo();
 	gstreamer_map_setup(gstreamer_ce_GstMapInfo);
+	gstreamer_ce_GPollFD = register_class_GPollFD();
 
 	gstreamer_ce_GstObject = register_class_GstObject();
 	gstreamer_handle_setup(gstreamer_ce_GstObject);

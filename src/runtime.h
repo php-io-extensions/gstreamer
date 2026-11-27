@@ -141,6 +141,7 @@ extern zend_class_entry *gstreamer_ce_GstStructure;
 extern zend_class_entry *gstreamer_ce_GstSample;
 extern zend_class_entry *gstreamer_ce_GstBuffer;
 extern zend_class_entry *gstreamer_ce_GstMapInfo;
+extern zend_class_entry *gstreamer_ce_GPollFD;
 extern zend_class_entry *gstreamer_ce_GstAppSink;
 extern zend_class_entry *gstreamer_ce_GstVideoInfo;
 extern zend_class_entry *gstreamer_ce_GstAudioInfo;

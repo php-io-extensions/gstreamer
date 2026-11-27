@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-27
+
+* **`gst_bus_get_pollfd`** with the `GPollFD` class (glue, Angel 2026-11-27: `fd`, `events`, `revents` as properties), and **`gst_message_parse_buffering`**. `tests/PipelineTest.php`: the fd is readable while messages wait and not once popped; `queue2 use-buffering=true` reports percentages up to 100. Mac NTS and ZTS. SUPPORT.md: 83 / 2702.
+
 ## 2026-11-11
 
 * **Pi 5** (Debian 13.7, GStreamer 1.26.2, PHP 8.4.27 ZTS): `install-debian-trixie.sh` clean (no warnings), installed; Pest 29 passed, 2 skipped (probes, release build); probe build `tests/Probes` 2 passed. Mac (Homebrew 1.28.9) NTS and ZTS: 29 passed, 2 skipped; probe builds 2 passed. Not run: CI on GitHub (no remote).
