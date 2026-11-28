@@ -2,6 +2,10 @@
 
 ## 2026-11-28
 
+* **Version**: 0.11.3 in `PHP_GSTREAMER_VERSION` (`php_gstreamer.h`), the version test, the README, the bundle index and AGENTS; nothing else changed.
+
+* **`gst_app_sink_pull_preroll`** and **`gst_app_sink_try_pull_preroll`**: the frame a paused pipeline prerolled. Measured: a paused appsink hands its preroll over once, and a `gst_app_sink_try_pull_sample` made before it while paused drops it. `tests/VideoTest.php`: Mac (Homebrew GStreamer) NTS and ZTS 4 passed; Ubuntu 24.04 (1.24.2) 4 passed. SUPPORT.md and the README badge: 85 / 2595.
+
 * **Floor 1.24.2** (Ubuntu 24.04), was 1.26.2 (Angel 2026-11-28). Every function and type the C uses, and 260 of the 265 stub constants, are in the 1.24.2 headers; the other five, the video formats 1.26 added (`Y216_LE`, `Y216_BE`, `Y416_LE`, `Y416_BE`, `GRAY10_LE16`), are now under `#if GST_CHECK_VERSION(1, 26, 0)` in `stubs/video.stub.php`. `config.m4`, both installers, README, AGENTS, composer description, `scripts/support.php` (SUPPORT.md: 83 / 2595 at 1.24.2), CI (new `ubuntu-24.04` job; each load step checks the five formats are defined or absent).
 
 ## 2026-11-27

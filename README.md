@@ -1,9 +1,9 @@
 # gstreamer
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/gstreamer/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/gstreamer/actions/workflows/ci.yml)
-[![GStreamer API](https://img.shields.io/badge/GStreamer_API-3.2%25_%2883%2F2595%29-blue?style=flat-square)](SUPPORT.md)
+[![GStreamer API](https://img.shields.io/badge/GStreamer_API-3.3%25_%2885%2F2595%29-blue?style=flat-square)](SUPPORT.md)
 
-1:1 PHP bindings of GStreamer: gstreamer, gstreamer-app, gstreamer-video, gstreamer-audio and gstreamer-pbutils. Version 0.11.0. Linux and macOS.
+1:1 PHP bindings of GStreamer: gstreamer, gstreamer-app, gstreamer-video, gstreamer-audio and gstreamer-pbutils. Version 0.11.3. Linux and macOS.
 
 The extension builds against GStreamer 1.24.2 or newer and binds only functions GStreamer 1.24.2 declares. Five video formats GStreamer 1.26 added (`GST_VIDEO_FORMAT_Y216_LE`, `Y216_BE`, `Y416_LE`, `Y416_BE`, `GRAY10_LE16`) are defined only when it builds against 1.26 or newer. Function and constant names are the C names. It covers what ext-ffmpeg does: open a source, read its streams, decode, convert pixels and resample audio, seek, and hand raw frames to PHP.
 

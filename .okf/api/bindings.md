@@ -5,7 +5,7 @@ description: The decode path bound 1:1 — pipelines, appsink, caps, buffers, vi
 resource: stubs/gst.stub.php
 tags: [gstreamer, api, decode]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-11-12T00:00:00Z }
+generated: { by: claude-opus/5.5, at: 2026-11-28T23:50:00Z }
 sources:
   - id: stubs
     resource: stubs/gst.stub.php
@@ -23,7 +23,7 @@ sources:
 
 # Overview
 
-82 GStreamer functions, one stub per module, each declared in GStreamer 1.24.2; of the constants, the five video formats 1.26 added are defined only when the headers declare them.[^stubs] They cover what ext-ffmpeg's 42 do: build a pipeline (`gst_parse_launch`, or `gst_element_factory_make` + `gst_bin_add` + `gst_element_link*`, options by `gst_util_set_object_arg`), decode with `uridecodebin`, convert with `videoconvert ! videoscale` / `audioconvert ! audioresample` and caps, pull samples from `appsink`, read bytes by `gst_buffer_map` / `gst_buffer_extract`, seek, query position and duration, read the bus, and read streams with `GstDiscoverer`.[^spec]
+84 GStreamer functions, one stub per module, each declared in GStreamer 1.24.2; of the constants, the five video formats 1.26 added are defined only when the headers declare them.[^stubs] They cover what ext-ffmpeg's 42 do: build a pipeline (`gst_parse_launch`, or `gst_element_factory_make` + `gst_bin_add` + `gst_element_link*`, options by `gst_util_set_object_arg`), decode with `uridecodebin`, convert with `videoconvert ! videoscale` / `audioconvert ! audioresample` and caps, pull samples from `appsink` (and, paused, the preroll: `gst_app_sink_pull_preroll` / `gst_app_sink_try_pull_preroll` hand over the frame a paused pipeline prerolled once, and a sample pulled before it while paused drops it), read bytes by `gst_buffer_map` / `gst_buffer_extract`, seek, query position and duration, read the bus, and read streams with `GstDiscoverer`.[^spec]
 
 | Module | Functions |
 |---|---|

@@ -5,7 +5,7 @@ declare(strict_types=1);
 it('reports its version and GStreamer\'s', function (): void {
     gst_version($major, $minor, $micro, $nano);
 
-    expect(phpversion('gstreamer'))->toBe('0.11.0')
+    expect(phpversion('gstreamer'))->toBe('0.11.3')
         ->and(gst_version_string())->toBe("GStreamer $major.$minor.$micro")
         ->and([$major, $minor])->toBe([GST_VERSION_MAJOR, GST_VERSION_MINOR]);
 });
