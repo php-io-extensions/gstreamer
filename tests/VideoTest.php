@@ -62,6 +62,27 @@ it('negotiates the caps set on the appsink', function (): void {
     gst_object_unref($pipeline);
 });
 
+it('hands over the preroll of a paused appsink, which pull_sample does not', function (): void {
+    $pipeline = gst_parse_launch('videotestsrc ! video/x-raw,width=64,height=48 ! videoconvert ! video/x-raw,format=RGBA ! appsink name=sink');
+    $sink = gst_bin_get_by_name($pipeline, 'sink');
+    gst_element_set_state($pipeline, GST_STATE_PAUSED);
+
+    $preroll = gst_app_sink_try_pull_preroll($sink, 5 * GST_SECOND);
+    $again = gst_app_sink_pull_preroll($sink);
+    $sample = gst_app_sink_try_pull_sample($sink, 0);
+
+    expect($preroll)->toBeInstanceOf(GstSample::class)
+        ->and(gst_buffer_get_size(gst_sample_get_buffer($preroll)))->toBe(64 * 48 * 4)
+        ->and(gst_sample_get_buffer($again)->pts())->toBe(gst_sample_get_buffer($preroll)->pts())
+        ->and($sample)->toBeNull();
+
+    gst_sample_unref($preroll);
+    gst_sample_unref($again);
+    gst_element_set_state($pipeline, GST_STATE_NULL);
+    gst_object_unref($sink);
+    gst_object_unref($pipeline);
+});
+
 it('names video formats both ways', function (): void {
     expect(gst_video_format_to_string(GST_VIDEO_FORMAT_I420))->toBe('I420')
         ->and(gst_video_format_from_string('NV12'))->toBe(GST_VIDEO_FORMAT_NV12)

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-28
+
+* **Floor 1.24.2** (Ubuntu 24.04), was 1.26.2 (Angel 2026-11-28). Every function and type the C uses, and 260 of the 265 stub constants, are in the 1.24.2 headers; the other five, the video formats 1.26 added (`Y216_LE`, `Y216_BE`, `Y416_LE`, `Y416_BE`, `GRAY10_LE16`), are now under `#if GST_CHECK_VERSION(1, 26, 0)` in `stubs/video.stub.php`. `config.m4`, both installers, README, AGENTS, composer description, `scripts/support.php` (SUPPORT.md: 83 / 2595 at 1.24.2), CI (new `ubuntu-24.04` job; each load step checks the five formats are defined or absent).
+
 ## 2026-11-27
 
 * **`gst_bus_get_pollfd`** with the `GPollFD` class (glue, Angel 2026-11-27: `fd`, `events`, `revents` as properties), and **`gst_message_parse_buffering`**. `tests/PipelineTest.php`: the fd is readable while messages wait and not once popped; `queue2 use-buffering=true` reports percentages up to 100. Mac NTS and ZTS. SUPPORT.md: 83 / 2702.

@@ -34,6 +34,32 @@ PHP_FUNCTION(gst_app_sink_try_pull_sample)
 	gstreamer_take(return_value);
 }
 
+PHP_FUNCTION(gst_app_sink_pull_preroll)
+{
+	zend_object *appsink;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(appsink, gstreamer_ce_GstAppSink)
+	ZEND_PARSE_PARAMETERS_END();
+
+	gstreamer_box(return_value, gst_app_sink_pull_preroll(SINK(appsink)), gstreamer_ce_GstSample);
+	gstreamer_take(return_value);
+}
+
+PHP_FUNCTION(gst_app_sink_try_pull_preroll)
+{
+	zend_object *appsink;
+	zend_long timeout;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(appsink, gstreamer_ce_GstAppSink)
+		Z_PARAM_LONG(timeout)
+	ZEND_PARSE_PARAMETERS_END();
+
+	gstreamer_box(return_value, gst_app_sink_try_pull_preroll(SINK(appsink), (GstClockTime) timeout), gstreamer_ce_GstSample);
+	gstreamer_take(return_value);
+}
+
 PHP_FUNCTION(gst_app_sink_is_eos)
 {
 	zend_object *appsink;

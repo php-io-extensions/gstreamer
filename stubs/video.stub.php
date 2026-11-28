@@ -384,6 +384,7 @@ const GST_VIDEO_FORMAT_GBR_16BE = UNKNOWN;
 /** @var int
  * @cvalue GST_VIDEO_FORMAT_RBGA */
 const GST_VIDEO_FORMAT_RBGA = UNKNOWN;
+#if GST_CHECK_VERSION(1, 26, 0)
 /** @var int
  * @cvalue GST_VIDEO_FORMAT_Y216_LE */
 const GST_VIDEO_FORMAT_Y216_LE = UNKNOWN;
@@ -399,6 +400,7 @@ const GST_VIDEO_FORMAT_Y416_BE = UNKNOWN;
 /** @var int
  * @cvalue GST_VIDEO_FORMAT_GRAY10_LE16 */
 const GST_VIDEO_FORMAT_GRAY10_LE16 = UNKNOWN;
+#endif
 
 /**
  * Made by gst_video_info_new(), freed by gst_video_info_free(). finfo() is the format.

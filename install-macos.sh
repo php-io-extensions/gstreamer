@@ -20,14 +20,14 @@ set -Eeuo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCES=(config.m4 php_gstreamer.h src stubs)
 INI_NAME="30-gstreamer.ini"
-# The floor: GStreamer 1.26.2 (Debian trixie).
-GST_MODULES='gstreamer-1.0 >= 1.26.2 gstreamer-app-1.0 >= 1.26.2 gstreamer-video-1.0 >= 1.26.2 gstreamer-audio-1.0 >= 1.26.2 gstreamer-pbutils-1.0 >= 1.26.2'
+# The floor: GStreamer 1.24.2 (Ubuntu 24.04).
+GST_MODULES='gstreamer-1.0 >= 1.24.2 gstreamer-app-1.0 >= 1.24.2 gstreamer-video-1.0 >= 1.24.2 gstreamer-audio-1.0 >= 1.24.2 gstreamer-pbutils-1.0 >= 1.24.2'
 
 die() { printf '✖ %s\n' "$*" >&2; exit 1; }
 step() { printf '▶ %s\n' "$*"; }
 
 [[ "$(uname -s)" == "Darwin" ]] || die "This installer targets macOS; on Debian or Raspberry Pi OS use install-debian-trixie.sh."
-pkg-config --exists "$GST_MODULES" || die "GStreamer 1.26.2 or newer not found — install: brew install gstreamer"
+pkg-config --exists "$GST_MODULES" || die "GStreamer 1.24.2 or newer not found — install: brew install gstreamer"
 pkg-config --variable=libdir gstreamer-1.0 | grep -q '^/opt/homebrew\|^/usr/local' \
     || die "pkg-config finds a GStreamer outside Homebrew (the GStreamer.framework SDK?): it brings a second GLib — use brew install gstreamer"
 

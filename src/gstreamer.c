@@ -1,7 +1,7 @@
 /*
- * gstreamer: 1:1 bindings of GStreamer 1.26 (gstreamer, gstreamer-app,
+ * gstreamer: 1:1 bindings of GStreamer 1.24 (gstreamer, gstreamer-app,
  * gstreamer-video, gstreamer-audio, gstreamer-pbutils). Function and constant
- * names are the C names. Only functions the 1.26 headers declare are bound.
+ * names are the C names. Only functions the 1.24.2 headers declare are bound.
  */
 
 #include "runtime.h"

@@ -87,9 +87,9 @@ PHP_VER_ID="$(php -r 'echo PHP_VERSION_ID;')"
 
 command -v cc >/dev/null 2>&1 || die "cc not found — install: apt install build-essential"
 
-# The floor: GStreamer 1.26.2 (Debian trixie).
-if ! pkg-config --exists 'gstreamer-1.0 >= 1.26.2 gstreamer-app-1.0 >= 1.26.2 gstreamer-video-1.0 >= 1.26.2 gstreamer-audio-1.0 >= 1.26.2 gstreamer-pbutils-1.0 >= 1.26.2'; then
-    die "GStreamer 1.26.2 or newer not found — install: apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-good"
+# The floor: GStreamer 1.24.2 (Ubuntu 24.04).
+if ! pkg-config --exists 'gstreamer-1.0 >= 1.24.2 gstreamer-app-1.0 >= 1.24.2 gstreamer-video-1.0 >= 1.24.2 gstreamer-audio-1.0 >= 1.24.2 gstreamer-pbutils-1.0 >= 1.24.2'; then
+    die "GStreamer 1.24.2 or newer not found — install: apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-good"
 fi
 
 PHP_BIN_REAL="$(php -r 'echo PHP_BINARY;' 2>/dev/null)"

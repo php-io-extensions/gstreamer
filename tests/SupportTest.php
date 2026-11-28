@@ -38,7 +38,7 @@ it('renders one line per function and lists the bindings that match none', funct
     expect($md)->toContain('- [x] `gst_bin_add`')
         ->toContain('- [ ] `gst_bin_new`')
         ->toContain('## gst/gstbin.h (1 / 2)')
-        ->toContain('GStreamer 1.26.2 — 1 / 2 members bound (50.0%) — 2026-11-11')
+        ->toContain('GStreamer 1.24.2 — 1 / 2 members bound (50.0%) — 2026-11-11')
         ->toContain('- `gst_discoverer_info_unref`');
 });
 

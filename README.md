@@ -1,15 +1,15 @@
 # gstreamer
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/gstreamer/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/gstreamer/actions/workflows/ci.yml)
-[![GStreamer API](https://img.shields.io/badge/GStreamer_API-3.1%25_%2883%2F2702%29-blue?style=flat-square)](SUPPORT.md)
+[![GStreamer API](https://img.shields.io/badge/GStreamer_API-3.2%25_%2883%2F2595%29-blue?style=flat-square)](SUPPORT.md)
 
 1:1 PHP bindings of GStreamer: gstreamer, gstreamer-app, gstreamer-video, gstreamer-audio and gstreamer-pbutils. Version 0.11.0. Linux and macOS.
 
-The extension builds against GStreamer 1.26.2 or newer and binds only functions GStreamer 1.26 declares. Function and constant names are the C names. It covers what ext-ffmpeg does: open a source, read its streams, decode, convert pixels and resample audio, seek, and hand raw frames to PHP.
+The extension builds against GStreamer 1.24.2 or newer and binds only functions GStreamer 1.24.2 declares. Five video formats GStreamer 1.26 added (`GST_VIDEO_FORMAT_Y216_LE`, `Y216_BE`, `Y416_LE`, `Y416_BE`, `GRAY10_LE16`) are defined only when it builds against 1.26 or newer. Function and constant names are the C names. It covers what ext-ffmpeg does: open a source, read its streams, decode, convert pixels and resample audio, seek, and hand raw frames to PHP.
 
 ## Requirements
 
-- GStreamer 1.26.2 or newer, with gst-plugins-base and gst-plugins-good
+- GStreamer 1.24.2 or newer, with gst-plugins-base and gst-plugins-good
 - PHP 8.4, NTS or ZTS
 - macOS: `brew install gstreamer`. Not the GStreamer.framework SDK from gstreamer.freedesktop.org: it carries its own GLib, and a second GLib in PHP crashes next to ext-gtk.
 - Debian trixie and Raspberry Pi OS: `apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-good`

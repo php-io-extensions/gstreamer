@@ -1,7 +1,7 @@
 {
     "name": "php-io-extensions/gstreamer",
     "type": "php-ext",
-    "description": "1:1 PHP bindings of GStreamer 1.26: gstreamer, gstreamer-app, gstreamer-video, gstreamer-audio and gstreamer-pbutils",
+    "description": "1:1 PHP bindings of GStreamer 1.24: gstreamer, gstreamer-app, gstreamer-video, gstreamer-audio and gstreamer-pbutils",
     "keywords": [
         "gstreamer",
         "video",

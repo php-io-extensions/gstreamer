@@ -23,7 +23,7 @@ sources:
 
 # Overview
 
-82 GStreamer functions, one stub per module, each declared in GStreamer 1.26.[^stubs] They cover what ext-ffmpeg's 42 do: build a pipeline (`gst_parse_launch`, or `gst_element_factory_make` + `gst_bin_add` + `gst_element_link*`, options by `gst_util_set_object_arg`), decode with `uridecodebin`, convert with `videoconvert ! videoscale` / `audioconvert ! audioresample` and caps, pull samples from `appsink`, read bytes by `gst_buffer_map` / `gst_buffer_extract`, seek, query position and duration, read the bus, and read streams with `GstDiscoverer`.[^spec]
+82 GStreamer functions, one stub per module, each declared in GStreamer 1.24.2; of the constants, the five video formats 1.26 added are defined only when the headers declare them.[^stubs] They cover what ext-ffmpeg's 42 do: build a pipeline (`gst_parse_launch`, or `gst_element_factory_make` + `gst_bin_add` + `gst_element_link*`, options by `gst_util_set_object_arg`), decode with `uridecodebin`, convert with `videoconvert ! videoscale` / `audioconvert ! audioresample` and caps, pull samples from `appsink`, read bytes by `gst_buffer_map` / `gst_buffer_extract`, seek, query position and duration, read the bus, and read streams with `GstDiscoverer`.[^spec]
 
 | Module | Functions |
 |---|---|

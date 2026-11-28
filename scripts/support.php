@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * The support list: every function the public headers of the five bound GStreamer modules
  * (gstreamer, gstreamer-app, gstreamer-video, gstreamer-audio, gstreamer-pbutils) declare at the
- * floor tag (1.26.2, Debian trixie), marked bound when a stub declares the PHP function of the same
+ * floor tag (1.24.2, Ubuntu 24.04), marked bound when a stub declares the PHP function of the same
  * name. GStreamer 1.x never removes API, so the floor's functions are the ones every supported
  * GStreamer has; a function a later release added cannot be bound and still build on the floor.
  *
@@ -18,7 +18,7 @@ declare(strict_types=1);
  */
 
 const SUPPORT_LABEL = 'GStreamer API';
-const SUPPORT_FLOOR = '1.26.2';
+const SUPPORT_FLOOR = '1.24.2';
 const SUPPORT_REPO = 'GStreamer/gstreamer';
 /** Monorepo directory => the include path its headers install under. */
 const SUPPORT_MODULES = [

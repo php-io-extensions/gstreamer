@@ -37,10 +37,40 @@ jobs:
 
       - name: Load
         run: |
-          php -n -d extension="$PWD/modules/gstreamer.so" -r 'exit(extension_loaded("gstreamer") ? 0 : 1);'
+          php -n -d extension="$PWD/modules/gstreamer.so" -r 'exit(extension_loaded("gstreamer") && defined("GST_VIDEO_FORMAT_Y216_LE") ? 0 : 1);'
           php -n -d extension="$PWD/modules/gstreamer.so" --ri gstreamer
 
-  # Ubuntu 24.04 ships GStreamer 1.24, below the 1.26.2 floor; Debian trixie ships the floor itself.
+  # Ubuntu 24.04 ships the floor itself, GStreamer 1.24.2: the five 1.26 video formats are left out.
+  ubuntu:
+    name: PHP 8.4 nts on ubuntu-24.04 (GStreamer 1.24)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: none
+
+      - name: Install GStreamer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+
+      - name: Build
+        run: |
+          phpize
+          ./configure --enable-gstreamer
+          make -j"$(nproc)"
+
+      - name: Load
+        run: |
+          php -n -d extension="$PWD/modules/gstreamer.so" -r 'exit(extension_loaded("gstreamer") && !defined("GST_VIDEO_FORMAT_Y216_LE") ? 0 : 1);'
+          php -n -d extension="$PWD/modules/gstreamer.so" --ri gstreamer
+
+  # Debian trixie ships GStreamer 1.26: the five 1.26 video formats are defined.
   trixie:
     name: PHP 8.4 nts on debian:trixie (GStreamer 1.26)
     runs-on: ubuntu-24.04
@@ -63,5 +93,5 @@ jobs:
 
       - name: Load
         run: |
-          php -n -d extension="$PWD/modules/gstreamer.so" -r 'exit(extension_loaded("gstreamer") ? 0 : 1);'
+          php -n -d extension="$PWD/modules/gstreamer.so" -r 'exit(extension_loaded("gstreamer") && defined("GST_VIDEO_FORMAT_Y216_LE") ? 0 : 1);'
           php -n -d extension="$PWD/modules/gstreamer.so" --ri gstreamer

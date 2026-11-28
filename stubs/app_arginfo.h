@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 22ef81f528c0cb08f87eade87388f5cd7f8dda1f */
+ * Stub hash: 98e0baae2c664f3ca3deb9589c875a8ee464e286 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_gst_app_sink_pull_sample, 0, 1, GstSample, 1)
 	ZEND_ARG_OBJ_INFO(0, appsink, GstAppSink, 0)
@@ -9,6 +9,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_gst_app_sink_try_pull_sample, 0, 
 	ZEND_ARG_OBJ_INFO(0, appsink, GstAppSink, 0)
 	ZEND_ARG_TYPE_INFO(0, timeout, IS_LONG, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_gst_app_sink_pull_preroll arginfo_gst_app_sink_pull_sample
+
+#define arginfo_gst_app_sink_try_pull_preroll arginfo_gst_app_sink_try_pull_sample
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gst_app_sink_is_eos, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_OBJ_INFO(0, appsink, GstAppSink, 0)
@@ -31,6 +35,8 @@ ZEND_END_ARG_INFO()
 
 ZEND_FUNCTION(gst_app_sink_pull_sample);
 ZEND_FUNCTION(gst_app_sink_try_pull_sample);
+ZEND_FUNCTION(gst_app_sink_pull_preroll);
+ZEND_FUNCTION(gst_app_sink_try_pull_preroll);
 ZEND_FUNCTION(gst_app_sink_is_eos);
 ZEND_FUNCTION(gst_app_sink_set_caps);
 ZEND_FUNCTION(gst_app_sink_set_max_buffers);
@@ -39,6 +45,8 @@ ZEND_FUNCTION(gst_app_sink_set_drop);
 static const zend_function_entry ext_functions[] = {
 	ZEND_FE(gst_app_sink_pull_sample, arginfo_gst_app_sink_pull_sample)
 	ZEND_FE(gst_app_sink_try_pull_sample, arginfo_gst_app_sink_try_pull_sample)
+	ZEND_FE(gst_app_sink_pull_preroll, arginfo_gst_app_sink_pull_preroll)
+	ZEND_FE(gst_app_sink_try_pull_preroll, arginfo_gst_app_sink_try_pull_preroll)
 	ZEND_FE(gst_app_sink_is_eos, arginfo_gst_app_sink_is_eos)
 	ZEND_FE(gst_app_sink_set_caps, arginfo_gst_app_sink_set_caps)
 	ZEND_FE(gst_app_sink_set_max_buffers, arginfo_gst_app_sink_set_max_buffers)
